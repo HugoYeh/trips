@@ -26,14 +26,21 @@
   <ul id="list"><noscript>這個頁面需要開啟 JavaScript。</noscript></ul>
 </main>
 <script src="trips.js"></script>
+<script src="assets/ticket.js"></script>
 <script>
-  document.getElementById("list").innerHTML = (window.TRIPS || []).map(function (t) {
+  var trips = window.TRIPS || [];
+  document.getElementById("list").innerHTML = trips.map(function (t) {
     return '<li><a class="ticket" href="' + t.path + '">' +
       '<div class="kind"><b>' + t.kind + "</b><span>" + (t.party || "") + "</span></div>" +
       "<h2>" + t.name + "</h2>" +
       '<p class="via">' + t.via.map(function (v) { return "<span>" + v + "</span>"; }).join("<i>▶</i>") + "</p>" +
       '<p class="valid"><span>' + t.dates + "</span></p></a></li>";
   }).join("");
+  // 已經結束的旅行：車票撕掉票根、蓋使用章
+  document.querySelectorAll("#list a.ticket").forEach(function (a, i) {
+    var t = trips[i];
+    if (t.end && Date.now() > Date.parse(t.end)) window.tearTicket(a, { seed: t.name, date: t.usedDate || "" });
+  });
 </script>
 </body>
 </html>

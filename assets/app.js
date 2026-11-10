@@ -273,6 +273,13 @@
   }
   tick();
   setInterval(tick, 30000);
+
+  // 旅程最後一個時間點過了，封面車票就撕掉票根、蓋使用章
+  var lastDay = T.days[T.days.length - 1], lastItems = days[days.length - 1].items;
+  var endTs = T.ticket.end ? Date.parse(T.ticket.end) : (lastItems.length ? lastItems[lastItems.length - 1].t : toTs(lastDay.date, 23, 59));
+  if (window.tearTicket && Date.now() > endTs) {
+    window.tearTicket(document.querySelector("header.hero .ticket"), { seed: T.ticket.name, date: lastDay.date.replace(/-/g, ".") });
+  }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
 
   /* ---------- 天氣預報（Open-Meteo，免金鑰） ---------- */
