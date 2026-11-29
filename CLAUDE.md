@@ -8,6 +8,7 @@ GitHub Pages 靜態網站（repo `HugoYeh/trips`，網址 https://hugoyeh.github
 - `<年份-地點>/index.html`：固定的空殼，只載入 `data.js` 和共用程式；不要在這裡寫內容。
 - `<年份-地點>/data.js`：該次行程全部內容（`window.TRIP`），欄位見 README.md。
 - `assets/app.js`：把 `window.TRIP` 畫成頁面，並處理分頁、現在／下一站、Open-Meteo 天氣與每小時降雨。
+- `assets/ticket.js`：已使用車票的撕票根、蓋「使用済」章效果，首頁和行程頁共用。
 - `assets/trip.css`：共用樣式。城市色、路線色由 app.js 依 data.js 動態產生，不寫死在 CSS。
 
 ## 規劃新行程時
